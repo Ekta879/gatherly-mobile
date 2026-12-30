@@ -11,9 +11,12 @@ class RegisterModel {
   final String password;
   final String confirmPassword;
 
+  String get normalizedName => name.trim();
+  String get normalizedEmail => email.trim();
+
   bool get hasRequiredFields =>
-      name.trim().isNotEmpty &&
-      email.trim().isNotEmpty &&
+      normalizedName.isNotEmpty &&
+      normalizedEmail.isNotEmpty &&
       password.isNotEmpty &&
       confirmPassword.isNotEmpty;
 
