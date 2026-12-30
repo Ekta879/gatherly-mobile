@@ -279,7 +279,7 @@ class _SearchPageState extends State<SearchPage> {
         height: 34,
         padding: const EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.primaryGreen : const Color(0xFFF0EBEF),
+          color: isDark ? AppColors.primaryGreen : AppColors.filterBackground,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
