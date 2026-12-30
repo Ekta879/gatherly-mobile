@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-const Color _bookingBackground = Color(0xFFFDF9F4);
-const Color _bookingPink = Color(0xFFAD5877);
+import '../../widgets/app_colors_widget.dart';
 
 class BookingPage extends StatefulWidget {
   const BookingPage({super.key, required this.onBack});
@@ -50,7 +49,7 @@ class _BookingPageState extends State<BookingPage> {
     final bookings = _selectedTab == 0 ? _upcomingBookings : _pastBookings;
 
     return ColoredBox(
-      color: _bookingBackground,
+      color: AppColors.dashboardBackground,
       child: Stack(
         children: [
           Positioned(
@@ -125,7 +124,9 @@ class _BookingPageState extends State<BookingPage> {
     return Container(
       height: 54,
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: _bookingPink, width: 1)),
+        border: Border(
+          bottom: BorderSide(color: AppColors.loginPink, width: 1),
+        ),
       ),
       child: Row(
         children: [_buildTab('Upcoming', 2, 0), _buildTab('Past', 1, 1)],
@@ -145,7 +146,7 @@ class _BookingPageState extends State<BookingPage> {
                 child: Text(
                   '$label($count)',
                   style: TextStyle(
-                    color: isSelected ? _bookingPink : Colors.black54,
+                    color: isSelected ? AppColors.loginPink : Colors.black54,
                     fontSize: 17,
                     fontWeight: FontWeight.w500,
                   ),
@@ -156,7 +157,7 @@ class _BookingPageState extends State<BookingPage> {
               height: 4,
               width: 142,
               decoration: BoxDecoration(
-                color: isSelected ? _bookingPink : Colors.transparent,
+                color: isSelected ? AppColors.loginPink : Colors.transparent,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(4),
                 ),
@@ -194,7 +195,7 @@ class _BookingPageState extends State<BookingPage> {
                             child: Icon(
                               Icons.event_outlined,
                               size: 36,
-                              color: _bookingPink,
+                              color: AppColors.loginPink,
                             ),
                           ),
                     )
@@ -207,7 +208,7 @@ class _BookingPageState extends State<BookingPage> {
                             child: Icon(
                               Icons.event_outlined,
                               size: 36,
-                              color: _bookingPink,
+                              color: AppColors.loginPink,
                             ),
                           ),
                     ),
@@ -249,7 +250,7 @@ class _BookingPageState extends State<BookingPage> {
                     children: [
                       const Icon(
                         Icons.location_on_outlined,
-                        color: _bookingPink,
+                        color: AppColors.loginPink,
                         size: 22,
                       ),
                       const SizedBox(width: 6),
@@ -277,7 +278,7 @@ class _BookingPageState extends State<BookingPage> {
                           );
                         },
                         style: FilledButton.styleFrom(
-                          backgroundColor: _bookingPink,
+                          backgroundColor: AppColors.loginPink,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           shape: const StadiumBorder(),
