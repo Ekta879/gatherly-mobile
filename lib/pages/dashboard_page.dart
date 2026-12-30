@@ -317,18 +317,22 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  // CATEGORIES (all five fit in one row)
+  // HORIZONTAL CATEGORY FILTERS
 
   Widget buildCategories() {
-    return Row(
-      children: [
-        for (int index = 0; index < categories.length; index++) ...[
-          if (index > 0) const SizedBox(width: 14),
-          Expanded(
+    return SizedBox(
+      height: 34,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        itemCount: categories.length,
+        separatorBuilder: (context, index) => const SizedBox(width: 12),
+        itemBuilder: (context, index) {
+          return SizedBox(
+            width: 72,
             child: GestureDetector(
               onTap: () => setState(() => selectedCategory = index),
               child: Container(
-                height: 34,
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 decoration: BoxDecoration(
@@ -352,9 +356,9 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
               ),
             ),
-          ),
-        ],
-      ],
+          );
+        },
+      ),
     );
   }
 
