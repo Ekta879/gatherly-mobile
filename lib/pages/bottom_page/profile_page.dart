@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../models/profile_model.dart';
 
@@ -68,7 +67,7 @@ class ProfilePage extends StatelessWidget {
           ),
           Text(
             'Profile',
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,
               color: Colors.black,
@@ -137,7 +136,7 @@ class ProfilePage extends StatelessWidget {
                       user.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: Colors.black,
@@ -150,7 +149,7 @@ class ProfilePage extends StatelessWidget {
                     icon: const Icon(Icons.edit_outlined, size: 13),
                     label: Text(
                       'Edit Profile',
-                      style: GoogleFonts.poppins(
+                      style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
                       ),
@@ -187,7 +186,7 @@ class ProfilePage extends StatelessWidget {
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontSize: 12,
               color: Colors.black54,
               fontWeight: FontWeight.w500,
@@ -223,7 +222,7 @@ class ProfilePage extends StatelessWidget {
           children: [
             Text(
               value,
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: Colors.black,
@@ -231,7 +230,7 @@ class ProfilePage extends StatelessWidget {
             ),
             Text(
               label,
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 14,
                 height: 1.15,
                 fontWeight: FontWeight.w700,
@@ -343,7 +342,7 @@ class ProfilePage extends StatelessWidget {
             const SizedBox(width: 16),
             Text(
               item.label,
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: Colors.black,
@@ -386,7 +385,7 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(width: 16),
               Text(
                 'Log Out',
-                style: GoogleFonts.poppins(
+                style: TextStyle(
                   color: const Color(0xFFE4433B),
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
