@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'bottom_page/booking_page.dart';
 import 'bottom_page/profile_page.dart';
@@ -147,7 +146,7 @@ class _DashboardPageState extends State<DashboardPage> {
           const SizedBox(height: 4),
           Text(
             label,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontSize: 10,
               color: isSelected ? forestGreen : Colors.black54,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
@@ -172,7 +171,7 @@ class _DashboardPageState extends State<DashboardPage> {
           const SizedBox(height: 25),
           RichText(
             text: TextSpan(
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 34,
                 height: 1.25,
                 fontWeight: FontWeight.w800,
@@ -204,17 +203,14 @@ class _DashboardPageState extends State<DashboardPage> {
                   'Popular This Week',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
                 ),
               ),
               TextButton(
                 onPressed: () => setState(() => selectedIndex = 1),
                 child: Text(
                   'See ALL',
-                  style: GoogleFonts.poppins(
+                  style: TextStyle(
                     color: dustyPink,
                     fontWeight: FontWeight.w600,
                   ),
@@ -224,9 +220,7 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
           const SizedBox(height: 12),
           if (filteredEvents.isEmpty)
-            Center(
-              child: Text('No events found.', style: GoogleFonts.poppins()),
-            )
+            Center(child: Text('No events found.', style: TextStyle()))
           else
             GridView.builder(
               shrinkWrap: true,
@@ -269,14 +263,11 @@ class _DashboardPageState extends State<DashboardPage> {
           children: [
             Text(
               'Location',
-              style: GoogleFonts.poppins(fontSize: 11, color: Colors.black54),
+              style: TextStyle(fontSize: 11, color: Colors.black54),
             ),
             Text(
               'Kathmandu, Nepal',
-              style: GoogleFonts.poppins(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
           ],
         ),
@@ -305,13 +296,10 @@ class _DashboardPageState extends State<DashboardPage> {
               controller: searchController,
               onChanged: (_) => setState(() {}),
               textAlignVertical: TextAlignVertical.center,
-              style: GoogleFonts.poppins(fontSize: 13),
+              style: TextStyle(fontSize: 13),
               decoration: InputDecoration(
                 hintText: 'Search events...',
-                hintStyle: GoogleFonts.poppins(
-                  fontSize: 13,
-                  color: Colors.grey,
-                ),
+                hintStyle: TextStyle(fontSize: 13, color: Colors.grey),
                 isCollapsed: true,
                 filled: false,
                 contentPadding: EdgeInsets.zero,
@@ -352,7 +340,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   fit: BoxFit.scaleDown,
                   child: Text(
                     categories[index],
-                    style: GoogleFonts.poppins(
+                    style: TextStyle(
                       fontSize: 12,
                       color: selectedCategory == index
                           ? Colors.white
@@ -408,10 +396,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
               child: Text(
                 'Featured',
-                style: GoogleFonts.poppins(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
               ),
             ),
           ),
@@ -424,7 +409,7 @@ class _DashboardPageState extends State<DashboardPage> {
               children: [
                 Text(
                   'The Rhythm Fest',
-                  style: GoogleFonts.poppins(
+                  style: TextStyle(
                     color: Colors.white,
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
@@ -432,18 +417,12 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
                 Text(
                   'Music • Food • Art • Culture',
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontSize: 11,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 11),
                 ),
                 const SizedBox(height: 7),
                 Text(
                   'Jan 18, 2027 • Expo Center',
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontSize: 10,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 10),
                 ),
               ],
             ),
@@ -506,28 +485,19 @@ class _DashboardPageState extends State<DashboardPage> {
                   event.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 5),
                 Text(
                   '${event.date} • ${event.location}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
-                    fontSize: 9,
-                    color: Colors.black54,
-                  ),
+                  style: TextStyle(fontSize: 9, color: Colors.black54),
                 ),
                 const SizedBox(height: 7),
                 Text(
                   event.price,
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                 ),
               ],
             ),
