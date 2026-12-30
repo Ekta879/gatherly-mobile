@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../widgets/app_colors_widget.dart';
 
@@ -114,7 +113,7 @@ class _SearchPageState extends State<SearchPage> {
                     ? Center(
                         child: Text(
                           'No events found',
-                          style: GoogleFonts.poppins(fontSize: 13),
+                          style: TextStyle(fontSize: 13),
                         ),
                       )
                     : ListView.separated(
@@ -155,13 +154,10 @@ class _SearchPageState extends State<SearchPage> {
                 controller: _searchController,
                 onChanged: (_) => setState(() {}),
                 textAlignVertical: TextAlignVertical.center,
-                style: GoogleFonts.poppins(fontSize: 13),
+                style: TextStyle(fontSize: 13),
                 decoration: InputDecoration(
                   hintText: 'Search events,locations....',
-                  hintStyle: GoogleFonts.poppins(
-                    fontSize: 13,
-                    color: Colors.black26,
-                  ),
+                  hintStyle: TextStyle(fontSize: 13, color: Colors.black26),
                   prefixIcon: const Icon(
                     Icons.search,
                     color: Colors.black,
@@ -233,9 +229,8 @@ class _SearchPageState extends State<SearchPage> {
                 ..._events.map((e) => e['location']!).toSet(),
               ],
               onSelected: (value) => setState(
-                () => _selectedLocation = value == 'All locations'
-                    ? null
-                    : value,
+                () =>
+                    _selectedLocation = value == 'All locations' ? null : value,
               ),
             ),
             const SizedBox(width: 30),
@@ -275,7 +270,7 @@ class _SearchPageState extends State<SearchPage> {
           .map(
             (option) => PopupMenuItem<String>(
               value: option,
-              child: Text(option, style: GoogleFonts.poppins(fontSize: 12)),
+              child: Text(option, style: TextStyle(fontSize: 12)),
             ),
           )
           .toList(),
@@ -295,7 +290,7 @@ class _SearchPageState extends State<SearchPage> {
                 selectedValue ?? label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(
+                style: TextStyle(
                   fontSize: 12,
                   color: color,
                   fontWeight: FontWeight.w600,
@@ -331,7 +326,7 @@ class _SearchPageState extends State<SearchPage> {
                   children: [
                     Text(
                       'Oct',
-                      style: GoogleFonts.poppins(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: Colors.black,
@@ -357,7 +352,7 @@ class _SearchPageState extends State<SearchPage> {
 
   Widget _buildTimelineDate(Map<String, String> date) {
     final isSelected = date['date'] == _selectedTimelineDate;
-    final style = GoogleFonts.poppins(
+    final style = TextStyle(
       fontSize: 17,
       fontWeight: FontWeight.w700,
       color: isSelected ? Colors.white : Colors.black,
@@ -432,7 +427,7 @@ class _SearchPageState extends State<SearchPage> {
                           event['title']!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.poppins(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             height: 1.25,
@@ -444,10 +439,7 @@ class _SearchPageState extends State<SearchPage> {
                         '${event['displayDate']}  ${event['location']}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
-                          fontSize: 9,
-                          color: Colors.black38,
-                        ),
+                        style: TextStyle(fontSize: 9, color: Colors.black38),
                       ),
                       const SizedBox(height: 8),
                       Row(
@@ -460,7 +452,7 @@ class _SearchPageState extends State<SearchPage> {
                           const SizedBox(width: 4),
                           Text(
                             event['time']!,
-                            style: GoogleFonts.poppins(
+                            style: TextStyle(
                               fontSize: 9,
                               color: AppColors.loginPink,
                             ),
@@ -470,7 +462,7 @@ class _SearchPageState extends State<SearchPage> {
                       const SizedBox(height: 4),
                       Text(
                         event['price']!,
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: AppColors.loginPink,
