@@ -36,4 +36,22 @@ class EventModel {
       'image': image,
     };
   }
+
+  EventModel copyWith({
+    String? name,
+    String? category,
+    String? date,
+    String? location,
+    String? price,
+    String? image,
+  }) {
+    return EventModel(
+      name: name ?? this.name,
+      category: category ?? this.category,
+      date: date ?? this.date,
+      location: location ?? this.location,
+      price: price ?? this.price,
+      image: image ?? this.image,
+    );
+  }
 }
