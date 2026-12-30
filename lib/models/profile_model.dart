@@ -15,5 +15,26 @@ class ProfileModel {
   final int events;
   final String points;
 
-  String get initial => name.isEmpty ? '?' : name[0].toUpperCase();
+  String get initial {
+    final trimmedName = name.trim();
+    return trimmedName.isEmpty ? '?' : trimmedName[0].toUpperCase();
+  }
+
+  ProfileModel copyWith({
+    String? name,
+    String? phone,
+    String? email,
+    int? upcoming,
+    int? events,
+    String? points,
+  }) {
+    return ProfileModel(
+      name: name ?? this.name,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      upcoming: upcoming ?? this.upcoming,
+      events: events ?? this.events,
+      points: points ?? this.points,
+    );
+  }
 }
