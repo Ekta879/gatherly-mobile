@@ -12,6 +12,7 @@ class AppTheme {
           primary: AppColors.loginPink,
           secondary: AppColors.primaryGreen,
           surface: AppColors.loginBackground,
+          onSurface: AppColors.primaryText,
         );
 
     return ThemeData(
@@ -19,7 +20,10 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.loginBackground,
       fontFamily: 'Inter',
-      textTheme: textTheme,
+      textTheme: textTheme.apply(
+        bodyColor: AppColors.primaryText,
+        displayColor: AppColors.primaryText,
+      ),
       primaryTextTheme: textTheme,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.loginBackground,
