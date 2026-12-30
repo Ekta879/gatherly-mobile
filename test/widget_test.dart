@@ -109,6 +109,7 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     expect(find.text('Register'), findsOneWidget);
+    await tester.ensureVisible(find.text('Register'));
     await tester.tap(find.text('Register'));
     await tester.pumpAndSettle();
 
