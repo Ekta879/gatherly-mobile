@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 const Color _bookingBackground = Color(0xFFFDF9F4);
 const Color _bookingPink = Color(0xFFAD5877);
@@ -111,7 +110,7 @@ class _BookingPageState extends State<BookingPage> {
           ),
           Text(
             'My Bookings',
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w700,
               color: Colors.black,
@@ -145,7 +144,7 @@ class _BookingPageState extends State<BookingPage> {
               child: Center(
                 child: Text(
                   '$label($count)',
-                  style: GoogleFonts.poppins(
+                  style: TextStyle(
                     color: isSelected ? _bookingPink : Colors.black54,
                     fontSize: 17,
                     fontWeight: FontWeight.w500,
@@ -225,7 +224,7 @@ class _BookingPageState extends State<BookingPage> {
                     booking.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: Colors.black,
@@ -237,17 +236,11 @@ class _BookingPageState extends State<BookingPage> {
                     children: [
                       Text(
                         booking.date,
-                        style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          color: Colors.black,
-                        ),
+                        style: TextStyle(fontSize: 13, color: Colors.black),
                       ),
                       Text(
                         booking.time,
-                        style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          color: Colors.black,
-                        ),
+                        style: TextStyle(fontSize: 13, color: Colors.black),
                       ),
                     ],
                   ),
@@ -265,10 +258,7 @@ class _BookingPageState extends State<BookingPage> {
                           booking.location,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            color: Colors.black,
-                          ),
+                          style: TextStyle(fontSize: 14, color: Colors.black),
                         ),
                       ),
                     ],
@@ -295,10 +285,7 @@ class _BookingPageState extends State<BookingPage> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              'View Ticket',
-                              style: GoogleFonts.poppins(fontSize: 13),
-                            ),
+                            Text('View Ticket', style: TextStyle(fontSize: 13)),
                             const SizedBox(width: 5),
                             const Icon(Icons.arrow_forward, size: 20),
                           ],
