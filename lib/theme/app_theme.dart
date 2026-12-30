@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-import 'app_fonts.dart';
 import '../widgets/app_colors_widget.dart';
 
 class AppTheme {
   const AppTheme._();
 
   static ThemeData get light {
-    final textTheme = AppFonts.poppinsTextTheme(ThemeData.light().textTheme);
+    final textTheme = GoogleFonts.poppinsTextTheme(ThemeData.light().textTheme);
     final colorScheme = ColorScheme.fromSeed(seedColor: AppColors.loginPink)
         .copyWith(
           primary: AppColors.loginPink,
@@ -19,7 +19,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.loginBackground,
-      fontFamily: AppFonts.family,
+      fontFamily: GoogleFonts.poppins().fontFamily,
       textTheme: textTheme,
       primaryTextTheme: textTheme,
       appBarTheme: const AppBarTheme(
