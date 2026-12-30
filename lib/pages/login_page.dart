@@ -50,33 +50,6 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFDF9F4),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const Text(
-                "Don't have an account? ",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-              ),
-              GestureDetector(
-                onTap: () => Navigator.pushNamed(context, '/signup'),
-                child: const Text(
-                  'Register',
-                  style: TextStyle(
-                    color: AppColors.loginPink,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
       body: Stack(
         children: [
           Positioned(
@@ -84,19 +57,18 @@ class _LoginPageState extends State<LoginPage> {
             right: 0,
             child: Image.asset(
               'assets/images/Leaves.png',
-              width: 150,
-              height: 150,
+              width: 130,
               fit: BoxFit.contain,
+              alignment: Alignment.topRight,
               semanticLabel: 'Decorative leaves',
             ),
           ),
           SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
+              padding: const EdgeInsets.fromLTRB(24, 14, 24, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 96),
                   Row(
                     children: [
                       Image.asset(
@@ -108,63 +80,67 @@ class _LoginPageState extends State<LoginPage> {
                         colorBlendMode: BlendMode.srcIn,
                         semanticLabel: 'Gatherly logo',
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: 16),
                       const Text(
                         'Gatherly',
                         style: TextStyle(
                           color: Colors.black,
-                          fontSize: 24,
+                          fontSize: 29,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 34),
+                  const SizedBox(height: 52),
                   const Text(
                     'Welcome Back!',
                     style: TextStyle(
                       color: Colors.black,
-                      fontSize: 30,
+                      fontSize: 34,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   const Text(
                     'Log in to your account to continue\n'
                     'exploring amazing events.',
                     style: TextStyle(
                       color: Colors.black,
-                      fontSize: 16,
-                      height: 1.25,
+                      fontSize: 19,
+                      height: 1.2,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 46),
                   _textField(
                     controller: emailController,
                     hint: 'Email Address',
                     icon: 'assets/icons/mail.png',
                     keyboardType: TextInputType.emailAddress,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 26),
                   _textField(
                     controller: passwordController,
                     hint: 'Password',
                     icon: 'assets/icons/padlock.png',
                     obscureText: hidePassword,
-                    suffix: IconButton(
-                      onPressed: () {
-                        setState(() => hidePassword = !hidePassword);
-                      },
-                      icon: Icon(
-                        hidePassword
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                        color: AppColors.primaryGreen,
-                        size: 22,
+                    suffix: Padding(
+                      padding: const EdgeInsets.only(right: 14),
+                      child: IconButton(
+                        onPressed: () {
+                          setState(() => hidePassword = !hidePassword);
+                        },
+                        icon: Icon(
+                          hidePassword
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                          color: AppColors.primaryGreen,
+                          size: 22,
+                        ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 36),
                   Row(
                     children: [
                       Expanded(
@@ -186,6 +162,7 @@ class _LoginPageState extends State<LoginPage> {
                                   });
                                 },
                               ),
+                              const SizedBox(width: 6),
                               const Text(
                                 'Remember me',
                                 style: TextStyle(fontSize: 14),
@@ -210,10 +187,10 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 22),
                   SizedBox(
                     width: double.infinity,
-                    height: 56,
+                    height: 62,
                     child: ElevatedButton(
                       onPressed: login,
                       style: ElevatedButton.styleFrom(
@@ -221,41 +198,67 @@ class _LoginPageState extends State<LoginPage> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                       ),
                       child: const Text(
                         'Log In',
-                        style: TextStyle(fontSize: 18),
+                        style: TextStyle(fontSize: 19),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 30),
                   const Row(
                     children: [
-                      Expanded(child: Divider(color: Color(0xFFD9D4CE))),
+                      SizedBox(width: 18),
+                      Expanded(child: Divider(color: Color(0xFFBDB8B2))),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 18),
-                        child: Text('OR', style: TextStyle(fontSize: 16)),
+                        padding: EdgeInsets.symmetric(horizontal: 26),
+                        child: Text('OR', style: TextStyle(fontSize: 18)),
                       ),
-                      Expanded(child: Divider(color: Color(0xFFD9D4CE))),
+                      Expanded(child: Divider(color: Color(0xFFBDB8B2))),
+                      SizedBox(width: 18),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 20),
                   _socialButton(
                     icon: 'assets/icons/google (1).png',
-                    iconSize: 22,
+                    iconSize: 28,
                     label: 'Continue with Google',
-                    onPressed: () =>
-                        showUnavailableMessage('Google sign-in'),
+                    onPressed: () => showUnavailableMessage('Google sign-in'),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 26),
                   _socialButton(
                     icon: 'assets/icons/apple_logo.png',
-                    iconSize: 20,
+                    iconSize: 22,
                     label: 'Continue with Apple',
-                    onPressed: () =>
-                        showUnavailableMessage('Apple sign-in'),
+                    onPressed: () => showUnavailableMessage('Apple sign-in'),
+                  ),
+                  const SizedBox(height: 32),
+                  Center(
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        const Text(
+                          "Don't have an account? ",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => Navigator.pushNamed(context, '/signup'),
+                          child: const Text(
+                            'Register',
+                            style: TextStyle(
+                              color: AppColors.loginPink,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -275,22 +278,26 @@ class _LoginPageState extends State<LoginPage> {
     Widget? suffix,
   }) {
     return SizedBox(
-      height: 56,
+      height: 62,
       child: TextField(
         controller: controller,
         obscureText: obscureText,
         keyboardType: keyboardType,
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(fontSize: 16, color: Colors.black),
+          hintStyle: const TextStyle(
+            fontSize: 18,
+            color: Colors.black,
+            fontWeight: FontWeight.w400,
+          ),
           prefixIcon: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Image.asset(icon, width: 24, height: 24),
+            padding: const EdgeInsets.fromLTRB(20, 20, 12, 20),
+            child: Image.asset(icon, width: 22, height: 22),
           ),
           suffixIcon: suffix,
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(vertical: 16),
+          contentPadding: const EdgeInsets.symmetric(vertical: 19),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(20),
             borderSide: BorderSide.none,
@@ -319,7 +326,7 @@ class _LoginPageState extends State<LoginPage> {
   }) {
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: 62,
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
@@ -333,11 +340,23 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(icon, width: iconSize, height: iconSize),
-            const SizedBox(width: 16),
-            Text(label, style: const TextStyle(fontSize: 16)),
+            const SizedBox(width: 23),
+            SizedBox(
+              width: 28,
+              child: Center(
+                child: Image.asset(icon, width: iconSize, height: iconSize),
+              ),
+            ),
+            const SizedBox(width: 22),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 18),
+              ),
+            ),
           ],
         ),
       ),

@@ -106,28 +106,31 @@ class _DashboardPageState extends State<DashboardPage> {
   // BOTTOM NAVIGATION
 
   Widget buildBottomNavigation() {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(25),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 15,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          bottomItem(Icons.home_rounded, 'Home', 0),
-          bottomItem(Icons.search_rounded, 'Search', 1),
-          bottomItem(Icons.event_available_outlined, 'Bookings', 2),
-          bottomItem(Icons.person_outline_rounded, 'Profile', 3),
-        ],
+    return SafeArea(
+      top: false,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(25),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 15,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            bottomItem(Icons.home_rounded, 'Home', 0),
+            bottomItem(Icons.search_rounded, 'Search', 1),
+            bottomItem(Icons.event_available_outlined, 'Bookings', 2),
+            bottomItem(Icons.person_outline_rounded, 'Profile', 3),
+          ],
+        ),
       ),
     );
   }
@@ -136,11 +139,7 @@ class _DashboardPageState extends State<DashboardPage> {
     final bool isSelected = selectedIndex == index;
 
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedIndex = index;
-        });
-      },
+      onTap: () => setState(() => selectedIndex = index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -169,47 +168,8 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.location_on_outlined,
-                  color: dustyPink,
-                  size: 25,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Location',
-                    style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      color: Colors.black54,
-                    ),
-                  ),
-                  Text(
-                    'Kathmandu, Nepal',
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              const Icon(Icons.notifications_none_rounded),
-            ],
-          ),
-
+          buildLocationRow(),
           const SizedBox(height: 25),
-
           RichText(
             text: TextSpan(
               style: GoogleFonts.poppins(
@@ -228,178 +188,12 @@ class _DashboardPageState extends State<DashboardPage> {
               ],
             ),
           ),
-
           const SizedBox(height: 22),
-
-          Container(
-            height: 53,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: const Color(0xFF5794E3), width: 2.5),
-              borderRadius: BorderRadius.circular(30),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: searchController,
-                    onChanged: (_) {
-                      setState(() {});
-                    },
-                    decoration: InputDecoration(
-                      hintText: 'Search events...',
-                      hintStyle: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
-                      border: InputBorder.none,
-                    ),
-                  ),
-                ),
-                const Icon(Icons.tune_rounded, color: Colors.black54),
-              ],
-            ),
-          ),
-
+          buildSearchBar(),
           const SizedBox(height: 27),
-
-          SizedBox(
-            height: 42,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              itemCount: categories.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
-              itemBuilder: (context, index) {
-                final bool selected = selectedCategory == index;
-
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedCategory = index;
-                    });
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 21,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected ? forestGreen : Colors.white,
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    child: Text(
-                      categories[index],
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: selected ? Colors.white : Colors.black,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-
+          buildCategories(),
           const SizedBox(height: 30),
-
-          // FEATURED EVENT
-          ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: Stack(
-              children: [
-                Image.network(
-                  'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900',
-                  height: 250,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) =>
-                      Container(height: 250, color: forestGreen),
-                ),
-                Container(
-                  height: 250,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        Colors.black.withValues(alpha: 0.8),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 18,
-                  left: 15,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 13,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      'Featured',
-                      style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 18,
-                  bottom: 22,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'The Rhythm Fest',
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: 19,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        'Music • Food • Art • Culture',
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: 11,
-                        ),
-                      ),
-                      const SizedBox(height: 7),
-                      Text(
-                        'Jan 18, 2027 • Expo Center',
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: 10,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Positioned(
-                  bottom: 16,
-                  right: 15,
-                  child: CircleAvatar(
-                    radius: 25,
-                    backgroundColor: Colors.white,
-                    child: Icon(
-                      Icons.arrow_forward_rounded,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-
+          buildFeaturedEvent(),
           const SizedBox(height: 35),
 
           // POPULAR EVENTS
@@ -417,11 +211,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
               ),
               TextButton(
-                onPressed: () {
-                  setState(() {
-                    selectedIndex = 1;
-                  });
-                },
+                onPressed: () => setState(() => selectedIndex = 1),
                 child: Text(
                   'See ALL',
                   style: GoogleFonts.poppins(
@@ -432,9 +222,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ],
           ),
-
           const SizedBox(height: 12),
-
           if (filteredEvents.isEmpty)
             Center(
               child: Text('No events found.', style: GoogleFonts.poppins()),
@@ -442,6 +230,7 @@ class _DashboardPageState extends State<DashboardPage> {
           else
             GridView.builder(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: filteredEvents.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -454,6 +243,220 @@ class _DashboardPageState extends State<DashboardPage> {
                 return eventCard(filteredEvents[index]);
               },
             ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildLocationRow() {
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(
+            Icons.location_on_outlined,
+            color: dustyPink,
+            size: 25,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Location',
+              style: GoogleFonts.poppins(fontSize: 11, color: Colors.black54),
+            ),
+            Text(
+              'Kathmandu, Nepal',
+              style: GoogleFonts.poppins(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+        const Spacer(),
+        const Icon(Icons.notifications_none_rounded),
+      ],
+    );
+  }
+
+  // SEARCH BAR (text centered vertically)
+
+  Widget buildSearchBar() {
+    return Container(
+      height: 53,
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFF5794E3), width: 2.5),
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: TextField(
+              controller: searchController,
+              onChanged: (_) => setState(() {}),
+              textAlignVertical: TextAlignVertical.center,
+              style: GoogleFonts.poppins(fontSize: 13),
+              decoration: InputDecoration(
+                hintText: 'Search events...',
+                hintStyle: GoogleFonts.poppins(
+                  fontSize: 13,
+                  color: Colors.grey,
+                ),
+                isCollapsed: true,
+                filled: false,
+                contentPadding: EdgeInsets.zero,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          const Icon(Icons.tune_rounded, color: Colors.black54),
+        ],
+      ),
+    );
+  }
+
+  // CATEGORIES (all five fit in one row)
+
+  Widget buildCategories() {
+    return Row(
+      children: [
+        for (int index = 0; index < categories.length; index++) ...[
+          if (index > 0) const SizedBox(width: 14),
+          Expanded(
+            child: GestureDetector(
+              onTap: () => setState(() => selectedCategory = index),
+              child: Container(
+                height: 34,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  color: selectedCategory == index
+                      ? forestGreen
+                      : const Color(0xFFF0EBEF),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    categories[index],
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      color: selectedCategory == index
+                          ? Colors.white
+                          : Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  // FEATURED EVENT
+
+  Widget buildFeaturedEvent() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: Stack(
+        children: [
+          Image.network(
+            'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900',
+            height: 250,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) =>
+                Container(height: 250, color: forestGreen),
+          ),
+          Container(
+            height: 250,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.transparent,
+                  Colors.black.withValues(alpha: 0.8),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: 18,
+            left: 15,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                'Featured',
+                style: GoogleFonts.poppins(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 18,
+            right: 80,
+            bottom: 22,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'The Rhythm Fest',
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'Music • Food • Art • Culture',
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 11,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  'Jan 18, 2027 • Expo Center',
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Positioned(
+            bottom: 16,
+            right: 15,
+            child: CircleAvatar(
+              radius: 25,
+              backgroundColor: Colors.white,
+              child: Icon(Icons.arrow_forward_rounded, color: Colors.black),
+            ),
+          ),
         ],
       ),
     );
@@ -537,29 +540,15 @@ class _DashboardPageState extends State<DashboardPage> {
   // BOOKINGS PAGE
 
   Widget buildBookingsPage() {
-    return BookingPage(
-      onBack: () {
-        setState(() {
-          selectedIndex = 0;
-        });
-      },
-    );
+    return BookingPage(onBack: () => setState(() => selectedIndex = 0));
   }
 
   // PROFILE PAGE
 
   Widget buildProfilePage() {
     return ProfilePage(
-      onBack: () {
-        setState(() {
-          selectedIndex = 0;
-        });
-      },
-      onBookings: () {
-        setState(() {
-          selectedIndex = 2;
-        });
-      },
+      onBack: () => setState(() => selectedIndex = 0),
+      onBookings: () => setState(() => selectedIndex = 2),
       onLogout: () {
         Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
       },

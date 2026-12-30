@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-const Color _profileBackground = Color(0xFFF8F5F1);
+import '../../models/profile_model.dart';
+
+const Color _profileBackground = Color(0xFFFDF9F4);
 const Color _profileGreen = Color(0xFF203D34);
 
 class ProfilePage extends StatelessWidget {
@@ -17,6 +19,15 @@ class ProfilePage extends StatelessWidget {
   final VoidCallback onBookings;
   final VoidCallback onLogout;
   final ValueChanged<String> onUnavailable;
+
+  static const ProfileModel user = ProfileModel(
+    name: 'Ekta Thapa',
+    phone: '+977 9841302515',
+    email: 'ektathapa13@gmail.com',
+    upcoming: 2,
+    events: 12,
+    points: '1.2K',
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -82,12 +93,12 @@ class ProfilePage extends StatelessWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            const CircleAvatar(
+            CircleAvatar(
               radius: 48,
               backgroundColor: _profileGreen,
               child: Text(
-                'E',
-                style: TextStyle(
+                user.initial,
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 40,
                   fontWeight: FontWeight.w300,
@@ -123,7 +134,7 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Ekta Thapa',
+                      user.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.poppins(
@@ -156,9 +167,9 @@ class ProfilePage extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 5),
-              _contactRow(Icons.phone_outlined, '+977 9841302515'),
+              _contactRow(Icons.phone_outlined, user.phone),
               const SizedBox(height: 3),
-              _contactRow(Icons.mail_outline, 'ektathapa13@gmail.com'),
+              _contactRow(Icons.mail_outline, user.email),
             ],
           ),
         ),
@@ -190,11 +201,11 @@ class ProfilePage extends StatelessWidget {
   Widget _buildStats() {
     return Row(
       children: [
-        _statCard('2', 'upcoming'),
+        _statCard('${user.upcoming}', 'upcoming'),
         const SizedBox(width: 14),
-        _statCard('12', 'Events'),
+        _statCard('${user.events}', 'Events'),
         const SizedBox(width: 14),
-        _statCard('1.2K', 'Points'),
+        _statCard(user.points, 'Points'),
       ],
     );
   }
