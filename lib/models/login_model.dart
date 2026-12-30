@@ -4,6 +4,8 @@ class LoginModel {
   final String email;
   final String password;
 
+  String get normalizedEmail => email.trim();
+
   bool get hasRequiredFields =>
-      email.trim().isNotEmpty && password.isNotEmpty;
+      normalizedEmail.isNotEmpty && password.isNotEmpty;
 }
