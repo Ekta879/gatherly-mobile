@@ -1,612 +1,573 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-import '../widgets/app_colors_widget.dart';
+import 'bottom_page/booking_page.dart';
+import 'bottom_page/profile_page.dart';
+import 'bottom_page/search_page.dart';
+import '../models/event_model.dart';
+
+const Color cream = Color(0xFFFDF9F4);
+const Color forestGreen = Color(0xFF203D34);
+const Color dustyPink = Color(0xFFAD5877);
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key});
+  const DashboardPage({super.key, this.initialTabIndex = 0})
+    : assert(initialTabIndex >= 0 && initialTabIndex < 4);
+
+  final int initialTabIndex;
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  static const _categories = ['All', 'Music', 'Festivals', 'Community'];
-  static const _events = [
-    _GatherlyEvent(
-      title: 'City Lights Music Festival',
+  late int selectedIndex;
+  int selectedCategory = 0;
+
+  final TextEditingController searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    selectedIndex = widget.initialTabIndex;
+  }
+
+  final List<String> categories = [
+    'All',
+    'Music',
+    'Festival',
+    'Sports',
+    'Arts',
+  ];
+
+  final List<EventModel> events = const [
+    EventModel(
+      name: 'Summer Festival',
+      category: 'Festival',
+      date: 'Jan 10, 2027',
+      location: 'Lalitpur',
+      price: 'Rs. 1500',
+      image:
+          'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600',
+    ),
+    EventModel(
+      name: 'Tech and Innovation Summit',
+      category: 'Arts',
+      date: 'Jan 20, 2027',
+      location: 'Kathmandu',
+      price: 'Rs. 800',
+      image:
+          'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600',
+    ),
+    EventModel(
+      name: 'Music Night',
       category: 'Music',
-      date: 'Sat, Dec 19 · 6:00 PM',
-      location: 'Kathmandu Arena',
-      price: 'From Rs. 1,500',
-      imagePath: 'assets/images/splash_screen.png',
+      date: 'Jan 15, 2027',
+      location: 'Kathmandu',
+      price: 'Rs. 1200',
+      image:
+          'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600',
     ),
-    _GatherlyEvent(
-      title: 'Sunset Sessions',
-      category: 'Festivals',
-      date: 'Sun, Dec 20 · 4:00 PM',
-      location: 'Godavari',
-      price: 'From Rs. 800',
-      imagePath: 'assets/images/on_boarding2.png',
-    ),
-    _GatherlyEvent(
-      title: 'Gatherly Community Meetup',
-      category: 'Community',
-      date: 'Fri, Dec 25 · 5:00 PM',
-      location: 'Thamel',
-      price: 'Free',
+    EventModel(
+      name: 'Sports Championship',
+      category: 'Sports',
+      date: 'Jan 25, 2027',
+      location: 'Bhaktapur',
+      price: 'Rs. 500',
+      image:
+          'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600',
     ),
   ];
 
-  final _searchController = TextEditingController();
-  final _savedEventTitles = <String>{};
-  String _selectedCategory = 'All';
-  int _selectedTab = 0;
-
-  List<_GatherlyEvent> get _filteredEvents {
-    final query = _searchController.text.trim().toLowerCase();
-    return _events.where((event) {
-      final matchesCategory =
-          _selectedCategory == 'All' || event.category == _selectedCategory;
-      final matchesQuery =
-          query.isEmpty ||
-          event.title.toLowerCase().contains(query) ||
-          event.location.toLowerCase().contains(query);
-      return matchesCategory && matchesQuery;
-    }).toList();
-  }
-
-  List<_GatherlyEvent> get _savedEvents => _events
-      .where((event) => _savedEventTitles.contains(event.title))
-      .toList();
-
   @override
   void dispose() {
-    _searchController.dispose();
+    searchController.dispose();
     super.dispose();
-  }
-
-  void _toggleSaved(_GatherlyEvent event) {
-    setState(() {
-      if (!_savedEventTitles.add(event.title)) {
-        _savedEventTitles.remove(event.title);
-      }
-    });
-  }
-
-  void _showEventDetails(_GatherlyEvent event) {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      backgroundColor: AppColors.loginBackground,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              event.title,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 18),
-            _eventDetail(Icons.calendar_month_outlined, event.date),
-            const SizedBox(height: 12),
-            _eventDetail(Icons.location_on_outlined, event.location),
-            const SizedBox(height: 12),
-            _eventDetail(Icons.confirmation_number_outlined, event.price),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () => Navigator.pop(context),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.primaryGreen,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                child: const Text('Got it'),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _eventDetail(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(icon, color: AppColors.primaryGreen),
-        const SizedBox(width: 12),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 16))),
-      ],
-    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> pages = [
+      buildHomePage(),
+      SearchPage(onBack: () => setState(() => selectedIndex = 0)),
+      buildBookingsPage(),
+      buildProfilePage(),
+    ];
+
     return Scaffold(
-      backgroundColor: AppColors.loginBackground,
+      backgroundColor: cream,
       body: SafeArea(
-        child: IndexedStack(
-          index: _selectedTab,
-          children: [
-            _buildExplorePage(),
-            _buildSavedPage(),
-            _buildProfilePage(),
-          ],
-        ),
+        child: IndexedStack(index: selectedIndex, children: pages),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedTab,
-        onDestinationSelected: (index) {
-          setState(() {
-            _selectedTab = index;
-          });
-        },
-        backgroundColor: Colors.white,
-        indicatorColor: const Color(0xFFE6EFEB),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore),
-            label: 'Explore',
+      bottomNavigationBar: buildBottomNavigation(),
+    );
+  }
+
+  // BOTTOM NAVIGATION
+
+  Widget buildBottomNavigation() {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(25),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 15,
+            offset: const Offset(0, 4),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_border),
-            selectedIcon: Icon(Icons.favorite),
-            label: 'Saved',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          bottomItem(Icons.home_rounded, 'Home', 0),
+          bottomItem(Icons.search_rounded, 'Search', 1),
+          bottomItem(Icons.event_available_outlined, 'Bookings', 2),
+          bottomItem(Icons.person_outline_rounded, 'Profile', 3),
+        ],
+      ),
+    );
+  }
+
+  Widget bottomItem(IconData icon, String label, int index) {
+    final bool isSelected = selectedIndex == index;
+
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedIndex = index;
+        });
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 27, color: isSelected ? forestGreen : Colors.black),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: GoogleFonts.poppins(
+              fontSize: 10,
+              color: isSelected ? forestGreen : Colors.black54,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildExplorePage() {
-    final events = _filteredEvents;
+  // HOME DASHBOARD
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-      children: [
-        Row(
-          children: [
-            Image.asset(
-              'assets/icons/event_logo.png',
-              width: 42,
-              height: 42,
-              color: AppColors.primaryGreen,
-              colorBlendMode: BlendMode.srcIn,
-            ),
-            const SizedBox(width: 10),
-            const Expanded(
-              child: Column(
+  Widget buildHomePage() {
+    final filteredEvents = getFilteredEvents();
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 25),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.location_on_outlined,
+                  color: dustyPink,
+                  size: 25,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Gatherly',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                    'Location',
+                    style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      color: Colors.black54,
+                    ),
                   ),
                   Text(
-                    'Find your next experience',
-                    style: TextStyle(color: Colors.black54, fontSize: 13),
+                    'Kathmandu, Nepal',
+                    style: GoogleFonts.poppins(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               ),
+              const Spacer(),
+              const Icon(Icons.notifications_none_rounded),
+            ],
+          ),
+
+          const SizedBox(height: 25),
+
+          RichText(
+            text: TextSpan(
+              style: GoogleFonts.poppins(
+                fontSize: 34,
+                height: 1.25,
+                fontWeight: FontWeight.w800,
+                color: Colors.black,
+              ),
+              children: const [
+                TextSpan(text: 'Discover '),
+                TextSpan(
+                  text: 'Events',
+                  style: TextStyle(color: dustyPink),
+                ),
+                TextSpan(text: '\nNear You'),
+              ],
             ),
-            IconButton(
-              tooltip: 'Profile',
-              onPressed: () => setState(() => _selectedTab = 2),
-              icon: const Icon(Icons.person_outline),
+          ),
+
+          const SizedBox(height: 22),
+
+          Container(
+            height: 53,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border.all(color: const Color(0xFF5794E3), width: 2.5),
+              borderRadius: BorderRadius.circular(30),
             ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        const Row(
-          children: [
-            Icon(Icons.location_on_outlined, color: AppColors.primaryGreen),
-            SizedBox(width: 6),
-            Text(
-              'Kathmandu, Nepal',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        TextField(
-          controller: _searchController,
-          onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(
-            hintText: 'Search events or places',
-            prefixIcon: const Icon(Icons.search),
-            suffixIcon: _searchController.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: 'Clear search',
-                    onPressed: () {
-                      _searchController.clear();
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: searchController,
+                    onChanged: (_) {
                       setState(() {});
                     },
-                    icon: const Icon(Icons.close),
+                    decoration: InputDecoration(
+                      hintText: 'Search events...',
+                      hintStyle: GoogleFonts.poppins(
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                      border: InputBorder.none,
+                    ),
                   ),
-            filled: true,
-            fillColor: Colors.white,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(18),
-              borderSide: BorderSide.none,
+                ),
+                const Icon(Icons.tune_rounded, color: Colors.black54),
+              ],
             ),
           ),
-        ),
-        const SizedBox(height: 24),
-        const Text(
-          'Categories',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: _categories.map((category) {
-            final selected = category == _selectedCategory;
-            return ChoiceChip(
-              label: Text(category),
-              selected: selected,
-              onSelected: (_) {
-                setState(() {
-                  _selectedCategory = category;
-                });
-              },
-              selectedColor: AppColors.primaryGreen,
-              backgroundColor: Colors.white,
-              labelStyle: TextStyle(
-                color: selected ? Colors.white : AppColors.primaryGreen,
-                fontWeight: FontWeight.w600,
-              ),
-              side: BorderSide.none,
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 24),
-        const Text(
-          'Featured event',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 12),
-        _buildFeaturedEvent(_events.first),
-        const SizedBox(height: 26),
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Upcoming events',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-            ),
-            Text(
-              '${events.length} found',
-              style: const TextStyle(color: Colors.black54),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (events.isEmpty)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 28),
-            child: Center(child: Text('No events match your search.')),
-          )
-        else
+
+          const SizedBox(height: 27),
+
           SizedBox(
-            height: 278,
+            height: 42,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              itemCount: events.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 14),
-              itemBuilder: (context, index) => _buildEventCard(events[index]),
-            ),
-          ),
-      ],
-    );
-  }
+              physics: const BouncingScrollPhysics(),
+              itemCount: categories.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (context, index) {
+                final bool selected = selectedCategory == index;
 
-  Widget _buildFeaturedEvent(_GatherlyEvent event) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
-      child: SizedBox(
-        height: 220,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(event.imagePath!, fit: BoxFit.cover),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Color(0xD9000000)],
-                ),
-              ),
-            ),
-            Positioned(
-              left: 18,
-              right: 18,
-              bottom: 18,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      selectedCategory = index;
+                    });
+                  },
+                  child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
+                      horizontal: 21,
+                      vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.9),
+                      color: selected ? forestGreen : Colors.white,
+                      borderRadius: BorderRadius.circular(25),
+                    ),
+                    child: Text(
+                      categories[index],
+                      style: GoogleFonts.poppins(
+                        fontSize: 12,
+                        color: selected ? Colors.white : Colors.black,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 30),
+
+          // FEATURED EVENT
+          ClipRRect(
+            borderRadius: BorderRadius.circular(22),
+            child: Stack(
+              children: [
+                Image.network(
+                  'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900',
+                  height: 250,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) =>
+                      Container(height: 250, color: forestGreen),
+                ),
+                Container(
+                  height: 250,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.8),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 18,
+                  left: 15,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 13,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      event.category.toUpperCase(),
-                      style: const TextStyle(
-                        color: AppColors.primaryGreen,
+                      'Featured',
+                      style: GoogleFonts.poppins(
                         fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 9),
-                  Text(
-                    event.title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          '${event.date} · ${event.location}',
-                          style: const TextStyle(color: Colors.white),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      IconButton.filled(
-                        tooltip: 'View event details',
-                        onPressed: () => _showEventDetails(event),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: AppColors.primaryGreen,
-                        ),
-                        icon: const Icon(Icons.arrow_forward),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEventCard(_GatherlyEvent event) {
-    final saved = _savedEventTitles.contains(event.title);
-    return SizedBox(
-      width: 250,
-      child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => _showEventDetails(event),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 132,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    if (event.imagePath != null)
-                      Image.asset(event.imagePath!, fit: BoxFit.cover)
-                    else
-                      const ColoredBox(
-                        color: Color(0xFFE6EFEB),
-                        child: Icon(
-                          Icons.groups_outlined,
-                          color: AppColors.primaryGreen,
-                          size: 48,
-                        ),
-                      ),
-                    Positioned(
-                      top: 8,
-                      right: 8,
-                      child: IconButton.filled(
-                        tooltip: saved ? 'Remove from saved' : 'Save event',
-                        onPressed: () => _toggleSaved(event),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: AppColors.primaryGreen,
-                        ),
-                        icon: Icon(
-                          saved ? Icons.favorite : Icons.favorite_border,
-                          size: 20,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      event.category,
-                      style: const TextStyle(
-                        color: AppColors.registerPink,
-                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      event.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Positioned(
+                  left: 18,
+                  bottom: 22,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'The Rhythm Fest',
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      event.date,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.black54,
-                        fontSize: 12,
+                      Text(
+                        'Music • Food • Art • Culture',
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 11,
+                        ),
                       ),
+                      const SizedBox(height: 7),
+                      Text(
+                        'Jan 18, 2027 • Expo Center',
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Positioned(
+                  bottom: 16,
+                  right: 15,
+                  child: CircleAvatar(
+                    radius: 25,
+                    backgroundColor: Colors.white,
+                    child: Icon(
+                      Icons.arrow_forward_rounded,
+                      color: Colors.black,
                     ),
-                  ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 35),
+
+          // POPULAR EVENTS
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Popular This Week',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    selectedIndex = 1;
+                  });
+                },
+                child: Text(
+                  'See ALL',
+                  style: GoogleFonts.poppins(
+                    color: dustyPink,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
-        ),
+
+          const SizedBox(height: 12),
+
+          if (filteredEvents.isEmpty)
+            Center(
+              child: Text('No events found.', style: GoogleFonts.poppins()),
+            )
+          else
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: filteredEvents.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 15,
+                childAspectRatio: 0.70,
+              ),
+              itemBuilder: (context, index) {
+                return eventCard(filteredEvents[index]);
+              },
+            ),
+        ],
       ),
     );
   }
 
-  Widget _buildSavedPage() {
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        const Text(
-          'Saved events',
-          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Keep the events you love close by.',
-          style: TextStyle(color: Colors.black54),
-        ),
-        const SizedBox(height: 24),
-        if (_savedEvents.isEmpty)
-          _buildEmptyState(
-            icon: Icons.favorite_border,
-            title: 'Nothing saved yet',
-            message: 'Tap the heart on an event to save it here.',
-            buttonLabel: 'Explore events',
-            onPressed: () => setState(() => _selectedTab = 0),
-          )
-        else
-          ..._savedEvents.map(
-            (event) => Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: _buildEventCard(event),
+  List<EventModel> getFilteredEvents() {
+    return events.where((event) {
+      final categoryMatches =
+          selectedCategory == 0 ||
+          event.category == categories[selectedCategory];
+
+      final searchMatches = event.name.toLowerCase().contains(
+        searchController.text.toLowerCase(),
+      );
+
+      return categoryMatches && searchMatches;
+    }).toList();
+  }
+
+  Widget eventCard(EventModel event) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.network(
+            event.image,
+            height: 110,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => Container(
+              height: 110,
+              color: const Color(0xFFE7DDE0),
+              child: const Icon(Icons.image_not_supported_outlined),
             ),
           ),
-      ],
-    );
-  }
-
-  Widget _buildProfilePage() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              'assets/icons/event_logo.png',
-              width: 72,
-              height: 72,
-              color: AppColors.primaryGreen,
-              colorBlendMode: BlendMode.srcIn,
+          Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  event.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  '${event.date} • ${event.location}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(
+                    fontSize: 9,
+                    color: Colors.black54,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  event.price,
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
-            const Text(
-              'Welcome to Gatherly',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Your profile and event preferences will appear here.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.black54),
-            ),
-            const SizedBox(height: 24),
-            OutlinedButton.icon(
-              onPressed: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/login',
-                  (route) => false,
-                );
-              },
-              icon: const Icon(Icons.logout),
-              label: const Text('Log out'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.primaryGreen,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState({
-    required IconData icon,
-    required String title,
-    required String message,
-    required String buttonLabel,
-    required VoidCallback onPressed,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 56),
-      child: Column(
-        children: [
-          Icon(icon, size: 48, color: AppColors.primaryGreen),
-          const SizedBox(height: 16),
-          Text(title, style: const TextStyle(fontSize: 20)),
-          const SizedBox(height: 8),
-          Text(message, textAlign: TextAlign.center),
-          const SizedBox(height: 20),
-          FilledButton(
-            onPressed: onPressed,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryGreen,
-            ),
-            child: Text(buttonLabel),
           ),
         ],
       ),
     );
   }
-}
 
-class _GatherlyEvent {
-  const _GatherlyEvent({
-    required this.title,
-    required this.category,
-    required this.date,
-    required this.location,
-    required this.price,
-    this.imagePath,
-  });
+  // BOOKINGS PAGE
 
-  final String title;
-  final String category;
-  final String date;
-  final String location;
-  final String price;
-  final String? imagePath;
+  Widget buildBookingsPage() {
+    return BookingPage(
+      onBack: () {
+        setState(() {
+          selectedIndex = 0;
+        });
+      },
+    );
+  }
+
+  // PROFILE PAGE
+
+  Widget buildProfilePage() {
+    return ProfilePage(
+      onBack: () {
+        setState(() {
+          selectedIndex = 0;
+        });
+      },
+      onBookings: () {
+        setState(() {
+          selectedIndex = 2;
+        });
+      },
+      onLogout: () {
+        Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+      },
+      onUnavailable: (feature) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('$feature is not available yet.')),
+        );
+      },
+    );
+  }
 }
