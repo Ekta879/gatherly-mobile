@@ -4,10 +4,7 @@ import 'bottom_page/booking_page.dart';
 import 'bottom_page/profile_page.dart';
 import 'bottom_page/search_page.dart';
 import '../models/event_model.dart';
-
-const Color cream = Color(0xFFFDF9F4);
-const Color forestGreen = Color(0xFF203D34);
-const Color dustyPink = Color(0xFFAD5877);
+import '../widgets/app_colors_widget.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key, this.initialTabIndex = 0})
@@ -94,7 +91,7 @@ class _DashboardPageState extends State<DashboardPage> {
     ];
 
     return Scaffold(
-      backgroundColor: cream,
+      backgroundColor: AppColors.dashboardBackground,
       body: SafeArea(
         child: IndexedStack(index: selectedIndex, children: pages),
       ),
@@ -142,13 +139,17 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 27, color: isSelected ? forestGreen : Colors.black),
+          Icon(
+            icon,
+            size: 27,
+            color: isSelected ? AppColors.primaryGreen : Colors.black,
+          ),
           const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
               fontSize: 10,
-              color: isSelected ? forestGreen : Colors.black54,
+              color: isSelected ? AppColors.primaryGreen : Colors.black54,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
             ),
           ),
@@ -181,7 +182,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 TextSpan(text: 'Discover '),
                 TextSpan(
                   text: 'Events',
-                  style: TextStyle(color: dustyPink),
+                  style: TextStyle(color: AppColors.loginPink),
                 ),
                 TextSpan(text: '\nNear You'),
               ],
@@ -211,7 +212,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 child: Text(
                   'See ALL',
                   style: TextStyle(
-                    color: dustyPink,
+                    color: AppColors.loginPink,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -253,7 +254,7 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
           child: const Icon(
             Icons.location_on_outlined,
-            color: dustyPink,
+            color: AppColors.loginPink,
             size: 25,
           ),
         ),
@@ -332,8 +333,8 @@ class _DashboardPageState extends State<DashboardPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 decoration: BoxDecoration(
                   color: selectedCategory == index
-                      ? forestGreen
-                      : const Color(0xFFF0EBEF),
+                      ? AppColors.primaryGreen
+                      : AppColors.filterBackground,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: FittedBox(
@@ -370,7 +371,7 @@ class _DashboardPageState extends State<DashboardPage> {
             width: double.infinity,
             fit: BoxFit.cover,
             errorBuilder: (_, _, _) =>
-                Container(height: 250, color: forestGreen),
+                Container(height: 250, color: AppColors.primaryGreen),
           ),
           Container(
             height: 250,
