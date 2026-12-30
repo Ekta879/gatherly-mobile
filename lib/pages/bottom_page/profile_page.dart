@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/profile_model.dart';
-
-const Color _profileBackground = Color(0xFFFDF9F4);
-const Color _profileGreen = Color(0xFF203D34);
+import '../../widgets/app_colors_widget.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({
@@ -31,7 +29,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: _profileBackground,
+      color: AppColors.dashboardBackground,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
         child: Column(
@@ -94,7 +92,7 @@ class ProfilePage extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 48,
-              backgroundColor: _profileGreen,
+              backgroundColor: AppColors.primaryGreen,
               child: Text(
                 user.initial,
                 style: const TextStyle(
@@ -112,7 +110,10 @@ class ProfilePage extends StatelessWidget {
                 height: 28,
                 decoration: BoxDecoration(
                   color: const Color(0xFFE0DEDC),
-                  border: Border.all(color: _profileBackground, width: 2),
+                  border: Border.all(
+                    color: AppColors.dashboardBackground,
+                    width: 2,
+                  ),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
