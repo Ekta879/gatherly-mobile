@@ -102,6 +102,7 @@ class RegisterWidget extends StatelessWidget {
                           color: Colors.black,
                           fontSize: 30,
                           fontWeight: FontWeight.bold,
+                          fontFamily: 'Inter',
                         ),
                       ),
                     ],
@@ -113,6 +114,7 @@ class RegisterWidget extends StatelessWidget {
                       color: Colors.black,
                       fontSize: 32,
                       fontWeight: FontWeight.w400,
+                      fontFamily: 'Inter',
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -122,6 +124,7 @@ class RegisterWidget extends StatelessWidget {
                       color: Colors.black87,
                       fontSize: 20,
                       height: 1.35,
+                      fontFamily: 'Inter',
                     ),
                   ),
                   const SizedBox(height: 48),
@@ -204,7 +207,7 @@ class RegisterWidget extends StatelessWidget {
                     ),
                     child: const Text(
                       'Sign Up',
-                      style: TextStyle(fontSize: 18),
+                      style: TextStyle(fontSize: 18, fontFamily: 'Inter'),
                     ),
                   ),
                   const SizedBox(height: 32),
@@ -219,6 +222,7 @@ class RegisterWidget extends StatelessWidget {
                             color: Colors.black,
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
+                            fontFamily: 'Inter',
                           ),
                         ),
                         TextButton(
@@ -234,6 +238,7 @@ class RegisterWidget extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
+                              fontFamily: 'Inter',
                             ),
                           ),
                         ),
@@ -267,7 +272,11 @@ class RegisterWidget extends StatelessWidget {
         textInputAction: textInputAction,
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(color: Colors.black87, fontSize: 18),
+          hintStyle: const TextStyle(
+            color: Colors.black87,
+            fontSize: 18,
+            fontFamily: 'Inter',
+          ),
           prefixIcon: icon,
           suffixIcon: suffix,
           filled: true,
